@@ -1,0 +1,547 @@
+{
+  "name": "Quptan",
+  "base": "base.png",
+  "size": [
+    520,
+    1290
+  ],
+  "parts": {
+    "eyes": {
+      "default": null,
+      "closed": {
+        "file": "eyes_closed.png",
+        "offset": [
+          110,
+          123
+        ]
+      },
+      "happy": {
+        "file": "eyes_happy.png",
+        "offset": [
+          110,
+          123
+        ]
+      },
+      "sleepy": {
+        "file": "eyes_sleepy.png",
+        "offset": [
+          110,
+          123
+        ]
+      },
+      "focused": {
+        "file": "eyes_focused.png",
+        "offset": [
+          110,
+          123
+        ]
+      },
+      "wide": {
+        "file": "eyes_wide.png",
+        "offset": [
+          104,
+          120
+        ]
+      }
+    },
+    "brows": {
+      "default": null,
+      "raised": {
+        "file": "brows_raised.png",
+        "offset": [
+          116,
+          94
+        ]
+      },
+      "worried": {
+        "file": "brows_worried.png",
+        "offset": [
+          116,
+          100
+        ]
+      },
+      "focused": {
+        "file": "brows_focused.png",
+        "offset": [
+          116,
+          100
+        ]
+      },
+      "quizzical": {
+        "file": "brows_quizzical.png",
+        "offset": [
+          116,
+          92
+        ]
+      },
+      "angry": {
+        "file": "brows_angry.png",
+        "offset": [
+          116,
+          97
+        ]
+      }
+    },
+    "mouth": {
+      "default": null,
+      "talk_a": {
+        "file": "mouth_talk_a.png",
+        "offset": [
+          147,
+          201
+        ]
+      },
+      "talk_b": {
+        "file": "mouth_talk_b.png",
+        "offset": [
+          147,
+          201
+        ]
+      },
+      "talk_o": {
+        "file": "mouth_talk_o.png",
+        "offset": [
+          147,
+          201
+        ]
+      },
+      "smile": {
+        "file": "mouth_smile.png",
+        "offset": [
+          147,
+          201
+        ]
+      },
+      "frown": {
+        "file": "mouth_frown.png",
+        "offset": [
+          147,
+          201
+        ]
+      },
+      "flat": {
+        "file": "mouth_flat.png",
+        "offset": [
+          147,
+          201
+        ]
+      },
+      "pursed": {
+        "file": "mouth_pursed.png",
+        "offset": [
+          147,
+          201
+        ]
+      }
+    }
+  },
+  "anchor": [
+    260,
+    1290
+  ],
+  "head": [
+    195,
+    190
+  ],
+  "states": {
+    "idle": {
+      "face": {},
+      "motion": "breathe",
+      "blink": true
+    },
+    "happy": {
+      "face": {
+        "eyes": "happy",
+        "mouth": "smile"
+      },
+      "motion": "bounce_soft",
+      "blink": false,
+      "effect": "sparkle"
+    },
+    "excited": {
+      "face": {
+        "eyes": "happy",
+        "mouth": "smile",
+        "brows": "raised"
+      },
+      "motion": "hop",
+      "blink": false,
+      "effect": "confetti"
+    },
+    "sad": {
+      "face": {
+        "brows": "worried",
+        "mouth": "frown"
+      },
+      "motion": "droop",
+      "blink": true
+    },
+    "concerned": {
+      "face": {
+        "brows": "worried",
+        "mouth": "flat"
+      },
+      "motion": "breathe",
+      "blink": true,
+      "effect": "sweat"
+    },
+    "thinking": {
+      "face": {
+        "brows": "quizzical",
+        "mouth": "pursed"
+      },
+      "motion": "sway",
+      "blink": true,
+      "effect": "think"
+    },
+    "working": {
+      "face": {
+        "eyes": "focused",
+        "brows": "focused",
+        "mouth": "flat"
+      },
+      "motion": "breathe_fast",
+      "blink": true,
+      "effect": "gear"
+    },
+    "surprised": {
+      "face": {
+        "eyes": "wide",
+        "brows": "raised",
+        "mouth": "talk_o"
+      },
+      "motion": "jolt",
+      "blink": false,
+      "effect": "exclaim"
+    },
+    "confused": {
+      "face": {
+        "brows": "quizzical",
+        "mouth": "pursed"
+      },
+      "motion": "tilt",
+      "blink": true,
+      "effect": "question"
+    },
+    "sleepy": {
+      "face": {
+        "eyes": "sleepy",
+        "mouth": "flat"
+      },
+      "motion": "breathe_slow",
+      "blink": false,
+      "effect": "zzz"
+    },
+    "asleep": {
+      "face": {
+        "eyes": "closed",
+        "mouth": "default"
+      },
+      "motion": "breathe_slow",
+      "blink": false,
+      "effect": "zzz"
+    },
+    "listening": {
+      "face": {
+        "brows": "raised"
+      },
+      "motion": "lean",
+      "blink": true,
+      "effect": "listen"
+    }
+  },
+  "talk_cycle": [
+    "talk_a",
+    "talk_b",
+    "talk_a",
+    "default",
+    "talk_o",
+    "talk_b"
+  ],
+  "anchors": {
+    "eye_l": [
+      152,
+      156
+    ],
+    "eye_r": [
+      251,
+      168
+    ],
+    "lid_l": [
+      [
+        130,
+        168
+      ],
+      [
+        152,
+        175
+      ],
+      [
+        176,
+        168
+      ]
+    ],
+    "lid_r": [
+      [
+        220,
+        182
+      ],
+      [
+        251,
+        188
+      ],
+      [
+        283,
+        178
+      ]
+    ],
+    "cheek_l": [
+      138,
+      196
+    ],
+    "cheek_r": [
+      265,
+      210
+    ],
+    "face_w": 175
+  },
+  "music": {
+    "neutral": {
+      "face": {},
+      "dance": [
+        "bob"
+      ],
+      "effects": [
+        "notes"
+      ],
+      "tint": null
+    },
+    "sad": {
+      "face": {
+        "brows": "worried",
+        "mouth": "frown"
+      },
+      "loud_face": {
+        "brows": "worried",
+        "mouth": "frown"
+      },
+      "dance": [
+        "droop_sway"
+      ],
+      "effects": [
+        "rain"
+      ],
+      "tears": true,
+      "tint": [
+        90,
+        140,
+        220,
+        0.16
+      ]
+    },
+    "romantic": {
+      "face": {
+        "eyes": "sleepy"
+      },
+      "loud_face": {
+        "eyes": "happy",
+        "mouth": "smile"
+      },
+      "dance": [
+        "gentle_sway",
+        "heart_sway"
+      ],
+      "effects": [
+        "hearts",
+        "sparkle"
+      ],
+      "blush": 1.0,
+      "tint": [
+        255,
+        120,
+        180,
+        0.12
+      ]
+    },
+    "happy": {
+      "face": {
+        "mouth": "smile"
+      },
+      "loud_face": {
+        "eyes": "happy",
+        "mouth": "smile",
+        "brows": "raised"
+      },
+      "dance": [
+        "bounce",
+        "hop",
+        "groove"
+      ],
+      "effects": [
+        "stars",
+        "confetti"
+      ],
+      "blush": 0.4,
+      "tint": [
+        255,
+        210,
+        90,
+        0.08
+      ]
+    },
+    "party": {
+      "face": {
+        "mouth": "smile"
+      },
+      "loud_face": {
+        "eyes": "happy",
+        "mouth": "smile",
+        "brows": "raised"
+      },
+      "dance": [
+        "groove",
+        "hop",
+        "bounce",
+        "side_step"
+      ],
+      "effects": [
+        "disco",
+        "lights",
+        "confetti"
+      ],
+      "drop_effect": "fireworks",
+      "tint": "party"
+    },
+    "calm": {
+      "face": {
+        "eyes": "sleepy"
+      },
+      "loud_face": {},
+      "dance": [
+        "slow_sway"
+      ],
+      "effects": [
+        "particles"
+      ],
+      "tint": [
+        150,
+        200,
+        255,
+        0.07
+      ]
+    },
+    "motivational": {
+      "face": {
+        "brows": "focused"
+      },
+      "loud_face": {
+        "brows": "focused",
+        "mouth": "smile"
+      },
+      "dance": [
+        "bounce",
+        "hop"
+      ],
+      "effects": [
+        "stars",
+        "glow"
+      ],
+      "drop_effect": "fireworks",
+      "tint": [
+        255,
+        190,
+        80,
+        0.1
+      ]
+    },
+    "angry": {
+      "face": {
+        "brows": "angry",
+        "mouth": "flat"
+      },
+      "loud_face": {
+        "brows": "angry",
+        "mouth": "talk_b"
+      },
+      "dance": [
+        "stomp"
+      ],
+      "effects": [
+        "vein",
+        "embers"
+      ],
+      "tint": [
+        255,
+        80,
+        40,
+        0.14
+      ]
+    },
+    "nostalgic": {
+      "face": {
+        "brows": "quizzical"
+      },
+      "loud_face": {
+        "eyes": "sleepy"
+      },
+      "dance": [
+        "gentle_sway"
+      ],
+      "effects": [
+        "particles"
+      ],
+      "tint": [
+        255,
+        200,
+        150,
+        0.1
+      ]
+    },
+    "dreamy": {
+      "face": {
+        "eyes": "sleepy"
+      },
+      "loud_face": {
+        "eyes": "happy"
+      },
+      "dance": [
+        "float"
+      ],
+      "effects": [
+        "sparkle",
+        "particles"
+      ],
+      "blush": 0.6,
+      "tint": [
+        190,
+        150,
+        255,
+        0.12
+      ]
+    },
+    "dark": {
+      "face": {
+        "eyes": "focused",
+        "brows": "focused",
+        "mouth": "flat"
+      },
+      "loud_face": {
+        "eyes": "focused",
+        "brows": "angry"
+      },
+      "dance": [
+        "slow_sway",
+        "bob"
+      ],
+      "effects": [
+        "smoke"
+      ],
+      "tint": [
+        70,
+        40,
+        120,
+        0.2
+      ]
+    }
+  }
+}

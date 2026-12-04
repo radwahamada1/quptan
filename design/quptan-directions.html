@@ -1,0 +1,360 @@
+<title>Quptan Design Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: short intro, then a 2-up grid of direction cards (stage + specs + expression strip), then the outfit checklist and next step */
+:root{
+  --bg:#f7f3ee; --surface:#fffdfa; --fg:#221d27; --muted:#6d6574; --line:#e7dfd5;
+  --accent:#6d4fd6; --accent-soft:#eee8fd; --warn-bg:#fff4e2; --warn-fg:#7a4a0c; --warn-line:#f0d6a8;
+  --stage:#f4eee6; --stage-2:#e9e0d4;
+  --font-display:"Readex Pro","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16141a; --surface:#1f1c24; --fg:#f2eef6; --muted:#a79fb0; --line:#34303b;
+  --accent:#a78dff; --accent-soft:#2a2342; --warn-bg:#2d2416; --warn-fg:#f3cf92; --warn-line:#4f3e22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16141a; --surface:#1f1c24; --fg:#f2eef6; --muted:#a79fb0; --line:#34303b;
+  --accent:#a78dff; --accent-soft:#2a2342; --warn-bg:#2d2416; --warn-fg:#f3cf92; --warn-line:#4f3e22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:600;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.intro{display:flex;flex-direction:column;gap:14px;max-width:68ch}
+.eyebrow{font-family:var(--font-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;gap:10px;align-items:baseline}
+.eyebrow .ar{font-size:17px;letter-spacing:0;text-transform:none}
+.lede{color:var(--muted);font-size:16px}
+.notice{background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 16px;font-size:14px;max-width:72ch}
+.notice code{font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible,.ex:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 30%,var(--stage) 55%,var(--stage-2));display:flex;justify-content:center;align-items:flex-end;height:400px;padding-top:12px}
+.stage .fig{height:100%;display:flex;align-items:flex-end;justify-content:center}
+.stage .fig svg{height:100%;width:auto;max-width:100%;display:block}
+.tag{position:absolute;top:14px;left:16px;width:34px;height:34px;border-radius:50%;background:#221d27;color:#f7f3ee;font-family:var(--font-display);font-weight:600;display:grid;place-items:center;font-size:16px}
+.now{position:absolute;top:18px;right:16px;font-size:12px;color:#6d6574;font-weight:500}
+.info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.one{color:var(--muted)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13.5px}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0}
+.exprs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ex{font:inherit;border:1px solid var(--line);background:var(--stage);border-radius:12px;padding:6px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#4d4654;font-size:12px;font-weight:500}
+.ex svg{width:100%;height:auto;max-width:96px;display:block}
+.ex[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.section{display:flex;flex-direction:column;gap:14px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 22px;margin:0;padding:0;list-style:none;font-size:14px}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateY(-1px)}
+.next{background:var(--accent-soft);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;max-width:780px}
+.next ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+
+/* character motion (the same hooks the desktop rig will use) */
+.fig .breathe{animation:breathe 3.8s ease-in-out infinite}
+.fig .bob{animation:bob 3.8s ease-in-out infinite;animation-delay:-.5s}
+.fig .eyes{animation:blink 5.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.5px) scaleY(1.006)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1px) rotate(.7deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
+body.still .fig *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.fig *{animation:none!important}}
+.stk *{fill:#fff;stroke:#fff;stroke-width:13px;opacity:1}
+.stk{filter:drop-shadow(0 3px 5px rgba(40,30,50,.18))}
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <div class="eyebrow"><span>Phase 1 · Character design</span><span class="ar" lang="ar" dir="rtl">قبطان</span></div>
+    <h1>Four directions for Quptan</h1>
+    <p class="lede">Same person, same outfit, four ways to draw her. Each one is built from separate parts (head, eyes, brows, mouth, jacket, arms, legs), so the one you pick can move straight into the desktop app. Tap an expression under any figure to see her switch.</p>
+    <p class="notice"><strong>Your three reference images didn't come through.</strong> Nothing was attached and <code>F:\Quptan</code> was empty. These sketches follow your written description of your face. They don't use your photo yet. Send the photos and I'll tune the face of the direction you choose before we lock it in.</p>
+    <div class="toolbar">
+      <button class="btn" id="motion" type="button" aria-pressed="false">Pause motion</button>
+      <span class="hint">Idle motion shows the breathing and blinking loop.</span>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="section">
+    <h3>The same in every direction</h3>
+    <ul class="checks">
+      <li>Neatly wrapped black hijab, no hair showing</li>
+      <li>Oversized black leather jacket</li>
+      <li>Simple white top underneath</li>
+      <li>High-waisted light-blue wide-leg jeans with folded cuffs</li>
+      <li>Black belt with a silver rectangular buckle</li>
+      <li>Black chunky ankle boots</li>
+      <li>Dark brown almond eyes, arched brows, small nose, full lips</li>
+      <li>No bag, no sunglasses, no extra accessories</li>
+    </ul>
+  </section>
+
+  <section class="next">
+    <h3>How to choose</h3>
+    <ul>
+      <li>Reply with a letter, A to D.</li>
+      <li>Or mix them, for example "C's body with A's face" or "B but with an outline".</li>
+      <li>Send your face photo so I can match the face shape, eye spacing, brow arch, lips and skin tone.</li>
+    </ul>
+    <p class="hint">Once you approve a design, it becomes her permanent identity. Every new expression, pose and animation keeps the same face and proportions.</p>
+  </section>
+</div>
+
+<script>
+const C={skin:'#f5d6bf',skinSh:'#e6b294',blush:'#f09b98',
+  hijab:'#2b2733',hijabHi:'#4d4759',hijabSh:'#1b1820',
+  jacket:'#151318',jacketHi:'#3c3843',jacketSeam:'#302c36',lapel:'#25222b',
+  top:'#fbfaf6',topSh:'#e2ddd3',
+  jeans:'#abc9e7',jeansSh:'#8db0d5',cuff:'#c7ddf2',jeansSeam:'#7b9fc8',
+  belt:'#19181d',buckle:'#c9cdd5',buckleHi:'#f3f5f8',
+  boot:'#1c1a20',bootHi:'#423e49',sole:'#0e0d11',
+  brow:'#3a2419',iris:'#4a2b1a',irisLo:'#86532f',pupil:'#1d100a',lash:'#24150f',
+  lip:'#cf8078',lipDk:'#a65a56',mouthIn:'#6e2a30',teeth:'#fffdf9',tongue:'#e07a7f'};
+
+const STYLES={
+ A:{name:'Soft Chibi',hh:178,rxk:.97,bw:60,jw:40,jwB:64,ink:'#2a1f2d',lw:3.2,shade:'soft',eye:'chibi',pose:'relaxed',blush:.42,
+  line:'Big head, rounded dark outline and soft shading. The cutest of the four.',
+  specs:[['Proportion','About 2.5 heads tall'],['Line','Soft dark outline, rounded joins'],['Shading','Soft, blurred'],['Eyes','Large almonds with sparkle highlights'],['Cuteness','4 of 5'],['Animation','Few parts, big expressions that read at small sizes']]},
+ B:{name:'Clean Flat',hh:150,rxk:.9,bw:58,jw:38,jwB:62,ink:null,lw:0,shade:'none',eye:'flat',pose:'relaxed',blush:.28,
+  line:'No outlines, flat color, a quiet face. Modern and calm.',
+  specs:[['Proportion','About 2.9 heads tall'],['Line','None, shapes only'],['Shading','None'],['Eyes','Solid dark-brown almonds'],['Cuteness','3 of 5'],['Animation','Lightest to render and easy to tween, but the least expressive']]},
+ C:{name:'Bold Sticker',hh:128,rxk:.88,bw:56,jw:37,jwB:60,ink:'#0f0d12',lw:3.4,shade:'cel',eye:'bold',pose:'pockets',blush:.18,sticker:true,
+  line:'Taller and cooler: bold black line, white sticker edge, hands in her jacket pockets.',
+  specs:[['Proportion','About 3.3 heads tall'],['Line','Bold black, plus a white sticker edge'],['Shading','Hard cel shadows'],['Eyes','Almonds with a strong upper lid'],['Cuteness','2 of 5'],['Animation','Stands out on any wallpaper; more parts move in each pose']]},
+ D:{name:'Desk Buddy',hh:205,rxk:1.0,bw:66,jw:42,jwB:64,ink:'#5b3b35',lw:2.3,shade:'soft',eye:'bean',pose:'relaxed',blush:.5,bust:true,
+  line:'Waist-up, face first, thin warm-brown line. She sits on the edge of your taskbar.',
+  specs:[['Proportion','Bust; her head is about half her height'],['Line','Thin warm-brown line'],['Shading','Soft, blurred'],['Eyes','Wide-set almonds with lower lashes'],['Cuteness','4 of 5'],['Animation','Smallest footprint, clearest emotions; she peeks and slides rather than walks']]},
+};
+const EXPRS=[['idle','Idle'],['happy','Happy'],['thinking','Thinking'],['surprised','Surprised']];
+
+const r1=n=>Math.round(n*10)/10;
+const D=(...segs)=>segs.map(s=>typeof s==='string'?s:s.map(v=>typeof v==='number'?r1(v):v).join(' ')).join(' ');
+const path=(d,fill,o={})=>`<path d="${d}" fill="${fill||'none'}"${o.stroke?` stroke="${o.stroke}" stroke-width="${r1(o.w||1)}" stroke-linecap="round" stroke-linejoin="round"`:''}${o.op!=null?` opacity="${o.op}"`:''}/>`;
+const ell=(x,y,a,b,fill,o={})=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(a)}" ry="${r1(b)}" fill="${fill}"${o.stroke?` stroke="${o.stroke}" stroke-width="${r1(o.w||1)}"`:''}${o.op!=null?` opacity="${o.op}"`:''}/>`;
+const rect=(x,y,w,h)=>D(['M',x,y],['L',x+w,y],['L',x+w,y+h],['L',x,y+h],'Z');
+let UID=0;
+
+function geo(s){
+  const cx=150,y0=18,hh=s.hh,ry=hh*.385,rx=ry*s.rxk,cy=y0+hh*.57,hw=rx*1.28;
+  const sh=cy+ry*1.02,yb=422,R=yb-sh,torso=R*.27,wy=sh+torso,hemY=wy+R*.13;
+  const bootH=R*.12,cuffY=yb-bootH*.78,bw=s.bw,aw=bw*.34;
+  return {cx,y0,hh,ry,rx,cy,hw,sh,yb,R,torso,wy,hemY,bootH,cuffY,bw,aw,jw:s.jw,jwB:s.jwB,dwd:Math.max(hw*.98,bw*1.05),u:rx/60};
+}
+
+function features(s,g,expr,id,blinkable){
+  const {cx,cy,rx,ry,u}=g;
+  const E={chibi:[.44,.66,.56],flat:[.30,.5,0],bold:[.36,.52,.5],bean:[.46,.64,.55]}[s.eye];
+  const ew=rx*E[0],eh=ew*E[1];
+  const ex=rx*(s.eye==='bean'?.48:.44), ey=cy+ry*(s.eye==='bean'?.14:.1);
+  const lashW=Math.max(2.2,(s.eye==='bold'?4.2:3.2)*u);
+  const look={idle:[0,0],happy:[0,0],thinking:[ew*.16,-eh*.14],surprised:[0,0]}[expr];
+  let eyes='',brows='',out='';
+  for(const sd of [-1,1]){
+    const x=cx+sd*ex;
+    if(expr==='happy'){
+      eyes+=path(D(['M',x-ew*.48,ey+eh*.2],['Q',x,ey-eh*.85,x+ew*.48,ey+eh*.2]),null,{stroke:C.lash,w:Math.max(2.6,3.6*u)});
+      if(s.eye!=='flat') eyes+=path(D(['M',x+sd*ew*.46,ey+eh*.12],['L',x+sd*ew*.62,ey-eh*.08]),null,{stroke:C.lash,w:Math.max(2,2.4*u)});
+    } else {
+      const k=expr==='surprised'?1.12:1,w=ew*k,h=eh*k;
+      const al=D(['M',x-sd*w/2,ey+h*.12],['C',x-sd*w*.3,ey-h*.72,x+sd*w*.28,ey-h*.82,x+sd*w/2,ey-h*.12],['C',x+sd*w*.22,ey+h*.58,x-sd*w*.25,ey+h*.62,x-sd*w/2,ey+h*.12],'Z');
+      const lid=D(['M',x-sd*w/2,ey+h*.12],['C',x-sd*w*.3,ey-h*.72,x+sd*w*.28,ey-h*.82,x+sd*w/2,ey-h*.12]);
+      const ix=x+look[0],iy=ey-h*.04+look[1];
+      if(s.eye==='flat'){
+        eyes+=path(al,C.iris);
+        eyes+=`<circle cx="${r1(ix-w*.12+look[0]*.3)}" cy="${r1(iy-h*.14)}" r="${r1(h*.16)}" fill="#fff"/>`;
+      } else {
+        const cid=id+'e'+(sd>0?'r':'l');
+        const ir=h*E[2]*(expr==='surprised'?.78:1);
+        eyes+=`<clipPath id="${cid}"><path d="${al}"/></clipPath>`+path(al,'#fff');
+        eyes+=`<g clip-path="url(#${cid})"><circle cx="${r1(ix)}" cy="${r1(iy)}" r="${r1(ir)}" fill="url(#${id}ir)"/><circle cx="${r1(ix)}" cy="${r1(iy)}" r="${r1(ir*.5)}" fill="${C.pupil}"/>`+
+          `<circle cx="${r1(ix-ir*.36)}" cy="${r1(iy-ir*.38)}" r="${r1(ir*(s.eye==='bold'?.24:.3))}" fill="#fff"/>`+
+          (s.eye==='bold'?'':`<circle cx="${r1(ix+ir*.32)}" cy="${r1(iy+ir*.3)}" r="${r1(ir*.13)}" fill="#fff"/>`)+`</g>`;
+        eyes+=path(lid,null,{stroke:C.lash,w:lashW});
+        const fl=s.eye==='bean'?.07:.13;
+        eyes+=path(D(['M',x+sd*w/2,ey-h*.12],['L',x+sd*(w/2+w*fl),ey-h*(fl*2.6)]),null,{stroke:C.lash,w:lashW*(s.eye==='bean'?.6:.75)});
+        if(s.eye==='bean'){
+          eyes+=path(D(['M',x-sd*w*.1,ey+h*.5],['Q',x+sd*w*.22,ey+h*.52,x+sd*w*.42,ey+h*.3]),null,{stroke:C.lash,w:1.4,op:.55});
+          eyes+=path(D(['M',x+sd*w*.38,ey+h*.38],['L',x+sd*w*.47,ey+h*.55]),null,{stroke:C.lash,w:1.4,op:.6});
+        }
+      }
+    }
+    const raise=expr==='surprised'?ry*.09:expr==='happy'?ry*.03:expr==='thinking'?(sd>0?ry*.08:-ry*.01):0;
+    const tilt=(expr==='thinking'&&sd<0)?ry*.03:0;
+    const bwid=ew*1.0,bwW={chibi:3.4,flat:3,bold:3.8,bean:2.5}[s.eye]*Math.max(u,.8);
+    const by=ey-eh*1.05-ry*.06-raise;
+    brows+=path(D(['M',x-sd*bwid*.5,by+bwid*.1+tilt],['Q',x+sd*bwid*.06,by-bwid*.2,x+sd*bwid*.55,by+bwid*.06]),null,{stroke:C.brow,w:bwW});
+  }
+  out+=`<g class="${blinkable&&expr!=='happy'?'eyes':''}">${eyes}</g>`+brows;
+  // nose
+  const ny=cy+ry*.36,nu=Math.max(u,.75);
+  if(s.eye==='flat') out+=ell(cx,ny,3*nu,2*nu,C.skinSh);
+  else if(s.eye==='bold') out+=path(D(['M',cx+1*nu,ny-7*nu],['Q',cx+3.8*nu,ny+.5,cx-1.6*nu,ny+1.2*nu]),null,{stroke:'#c5896d',w:2.2*nu});
+  else out+=path(D(['M',cx-2.6*nu,ny],['Q',cx,ny+2.4*nu,cx+2.6*nu,ny]),null,{stroke:'#cf9478',w:2*nu});
+  // blush
+  const bo=s.blush+(expr==='happy'?.15:0);
+  for(const sd of [-1,1]) out+=ell(cx+sd*rx*.6,ey+eh*.95+ry*.08,rx*.16,rx*.085,C.blush,{op:r1(bo*10)/10});
+  // mouth
+  const my=cy+ry*(s.eye==='bean'?.63:.6),mw=rx*(s.eye==='bean'?.34:.4),mh=mw*.2,mu=Math.max(u,.75);
+  const lineC=s.ink?C.lipDk:C.lipDk;
+  if(expr==='idle'){
+    const L=[cx-mw/2,my-mh*.3],R=[cx+mw/2,my-mh*.3];
+    out+=path(D(['M',...L],['Q',cx-mw*.25,my-mh*1.3,cx,my-mh*.75],['Q',cx+mw*.25,my-mh*1.3,...R],['Q',cx,my+mh*.5,...L],'Z'),C.lip);
+    out+=path(D(['M',...L],['Q',cx,my+mh*.5,...R],['Q',cx,my+mh*2.1,...L],'Z'),C.lip,{op:.9});
+    out+=path(D(['M',L[0]-1,L[1]-.6],['Q',cx,my+mh*.5,R[0]+1,R[1]-.6]),null,{stroke:lineC,w:1.8*mu});
+    out+=ell(cx,my+mh*1.05,mw*.13,mh*.22,'#fff',{op:.35});
+  } else if(expr==='happy'){
+    const a=[cx-mw*.62,my-mh*.6],b=[cx+mw*.62,my-mh*.6];
+    out+=path(D(['M',...a],['Q',cx,my+mh*.1,...b],['Q',cx,my+mh*3.6,...a],'Z'),C.mouthIn,{stroke:C.lipDk,w:1.8*mu});
+    out+=path(D(['M',cx-mw*.47,my-mh*.4],['Q',cx,my+mh*.2,cx+mw*.47,my-mh*.4],['Q',cx,my+mh*1.15,cx-mw*.47,my-mh*.4],'Z'),C.teeth);
+    out+=ell(cx,my+mh*1.25,mw*.2,mh*.42,C.tongue);
+  } else if(expr==='thinking'){
+    out+=ell(cx+mw*.1,my,mw*.2,mh*.75,C.lip);
+    out+=path(D(['M',cx-mw*.12,my+mh*.05],['Q',cx+mw*.1,my+mh*.3,cx+mw*.34,my-mh*.35]),null,{stroke:lineC,w:1.8*mu});
+  } else {
+    out+=ell(cx,my+mh*.3,mw*.17,mh*1.35,C.mouthIn,{stroke:C.lip,w:2.6*mu});
+  }
+  return out;
+}
+
+function render(key,expr='idle',mode='full',anim=false){
+  const s=STYLES[key],g=geo(s),id='q'+(UID++);
+  const {cx,y0,ry,rx,cy,hw,sh,yb,torso,wy,hemY,cuffY,bw,aw,jw,jwB,dwd,u}=g;
+  const ink=s.ink,lw=s.lw;
+  const inked=(d,f,w)=>path(d,f,ink?{stroke:ink,w:w||lw}:{});
+  const shade=(inner,clip)=>s.shade==='none'?'':`<g${clip?` clip-path="url(#${clip})"`:''}${s.shade==='soft'?` filter="url(#${id}b)"`:''}>${inner}</g>`;
+  const fp=D(['M',cx-rx,cy-ry*.1],['C',cx-rx,cy-ry*1.05,cx+rx,cy-ry*1.05,cx+rx,cy-ry*.1],['C',cx+rx,cy+ry*.55,cx+rx*.45,cy+ry,cx,cy+ry],['C',cx-rx*.45,cy+ry,cx-rx,cy+ry*.55,cx-rx,cy-ry*.1],'Z');
+  let defs=`<filter id="${id}b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${r1(3.2*u)}"/></filter>`+
+    `<clipPath id="${id}f"><path d="${fp}"/></clipPath>`+
+    `<radialGradient id="${id}ir" cx=".5" cy=".7" r=".65"><stop offset="0" stop-color="${C.irisLo}"/><stop offset="1" stop-color="${C.iris}"/></radialGradient>`;
+  let legs='',upper='',head='';
+
+  // boots
+  for(const sd of [-1,1]){
+    const bx=cx+sd*jwB*.5,top=cuffY-10,sy=yb-7;
+    legs+=inked(D(['M',bx-sd*bw*.27,top],['L',bx+sd*bw*.22,top],['C',bx+sd*bw*.3,sy-14,bx+sd*bw*.47,sy-12,bx+sd*bw*.47,sy],['L',bx-sd*bw*.3,sy],'Z'),C.boot);
+    legs+=inked(D(['M',bx-sd*bw*.33,sy],['L',bx+sd*bw*.51,sy],['L',bx+sd*bw*.51,yb],['L',bx-sd*bw*.33,yb],'Z'),C.sole);
+    legs+=path(D(['M',bx+sd*bw*.08,sy-11],['Q',bx+sd*bw*.3,sy-12,bx+sd*bw*.41,sy-5]),null,{stroke:C.bootHi,w:2.4});
+  }
+  // jeans
+  const crotch=wy+(cuffY-wy)*.3;
+  legs+=inked(D(['M',cx-jw,wy],['L',cx+jw,wy],['C',cx+jw*1.05,wy+30,cx+jwB*.96,cuffY-40,cx+jwB,cuffY],['L',cx+5,cuffY],['L',cx+2,crotch],['L',cx-2,crotch],['L',cx-5,cuffY],['L',cx-jwB,cuffY],['C',cx-jwB*.96,cuffY-40,cx-jw*1.05,wy+30,cx-jw,wy],'Z'),C.jeans);
+  let js='';
+  for(const sd of [-1,1]) js+=path(D(['M',cx+sd*7,crotch+4],['L',cx+sd*11,cuffY-16]),null,{stroke:C.jeansSh,w:7,op:.8});
+  js+=path(D(['M',cx-jw*.9,hemY+6],['L',cx+jw*.9,hemY+6]),null,{stroke:C.jeansSh,w:8,op:.7});
+  legs+=shade(js);
+  legs+=path(D(['M',cx,wy+6],['L',cx,crotch]),null,{stroke:C.jeansSeam,w:1.4});
+  for(const sd of [-1,1]){
+    legs+=path(D(['M',cx+sd*jwB*.5,crotch+16],['L',cx+sd*jwB*.6,cuffY-18]),null,{stroke:C.jeansSeam,w:1.3,op:.6});
+    const x1=cx+sd*4,x2=cx+sd*(jwB+3),ch=12;
+    legs+=inked(D(['M',x1,cuffY-ch],['L',x2,cuffY-ch-1],['L',x2+sd,cuffY+2],['L',x1,cuffY+2],'Z'),C.cuff,ink?lw*.85:0);
+    legs+=path(D(['M',x1+sd*3,cuffY-ch+4.5],['L',x2-sd*3,cuffY-ch+3.5]),null,{stroke:C.jeansSh,w:1.3,op:.8});
+  }
+
+  // white top, belt
+  upper+=inked(rect(cx-bw*.42,sh-6,bw*.84,wy-sh+6),C.top);
+  upper+=shade(path(D(['M',cx-bw*.42,sh+ry*.42],['L',cx+bw*.42,sh+ry*.42]),null,{stroke:C.topSh,w:8}));
+  upper+=inked(rect(cx-jw-2,wy-5,jw*2+4,9),C.belt);
+  const bkW=bw*.28,bkH=bw*.2,bky=wy-.5-bkH/2;
+  upper+=path(rect(cx-bkW/2,bky,bkW,bkH),C.buckle,{stroke:ink||'#8e939c',w:ink?Math.min(lw,2):1.2});
+  upper+=path(rect(cx-bkW*.27,bky+bkH*.28,bkW*.54,bkH*.44),C.belt);
+  upper+=path(D(['M',cx-bkW*.36,bky+bkH*.16],['L',cx+bkW*.12,bky+bkH*.16]),null,{stroke:C.buckleHi,w:1.4});
+
+  // arms (relaxed) before jacket
+  const wristY=wy+torso*.3;
+  if(s.pose==='relaxed'){
+    for(const sd of [-1,1]){
+      upper+=`<circle cx="${r1(cx+sd*(bw+aw*.5))}" cy="${r1(wristY+aw*.32)}" r="${r1(aw*.42)}" fill="${C.skin}"${ink?` stroke="${ink}" stroke-width="${r1(lw*.85)}"`:''}/>`;
+      upper+=inked(D(['M',cx+sd*bw*.8,sh+2],['Q',cx+sd*(bw+aw*.9),sh,cx+sd*(bw+aw*.85),sh+aw*1.1],['L',cx+sd*(bw+aw*1.08),wristY],['Q',cx+sd*(bw+aw*.5),wristY+4,cx+sd*(bw-aw*.06),wristY],['L',cx+sd*bw*.95,sh+aw*1.2],'Z'),C.jacket);
+      upper+=path(D(['M',cx+sd*(bw-aw*.02),wristY-8],['L',cx+sd*(bw+aw*1.04),wristY-8]),null,{stroke:C.jacketSeam,w:1.8});
+      if(s.shade!=='none') upper+=path(D(['M',cx+sd*(bw+aw*.55),sh+aw*1.4],['L',cx+sd*(bw+aw*.64),wristY-15]),null,{stroke:C.jacketHi,w:2.8,op:sd<0?.85:.35});
+    }
+  }
+  // jacket halves
+  const gT=bw*.2,gH=bw*.34;
+  for(const sd of [-1,1]){
+    upper+=inked(D(['M',cx+sd*gT,sh-4],['L',cx+sd*bw*.8,sh-2],['Q',cx+sd*bw,sh+1,cx+sd*bw*1.02,sh+12],['L',cx+sd*bw*1.06,hemY-5],['Q',cx+sd*bw*1.05,hemY+3,cx+sd*bw*.95,hemY+3],['L',cx+sd*gH,hemY],'Z'),C.jacket);
+    const t=.45,lx=cx+sd*(gT+(gH-gT)*t),ly=(sh-4)+(hemY-sh+4)*t;
+    upper+=inked(D(['M',cx+sd*gT,sh-4],['L',cx+sd*(gT+bw*.44),sh+3],['L',lx,ly],'Z'),C.lapel,ink?lw*.75:0);
+    upper+=path(D(['M',cx+sd*bw*.5,hemY-torso*.42],['L',cx+sd*bw*.86,hemY-torso*.34]),null,{stroke:ink?C.jacketSeam:C.jacketHi,w:2});
+    upper+=path(D(['M',cx+sd*(gH+2),hemY-9],['L',cx+sd*bw*1.04,hemY-10]),null,{stroke:C.jacketSeam,w:1.6});
+    upper+=path(D(['M',lx+sd*3,ly+4],['L',cx+sd*(gH+3),hemY-11]),null,{stroke:C.jacketHi,w:1.4,op:.7});
+    if(s.shade!=='none') upper+=path(D(['M',cx+sd*bw*.66,sh+torso*.3],['Q',cx+sd*bw*.58,(sh+hemY)/2,cx+sd*bw*.7,hemY-torso*.55]),null,{stroke:C.jacketHi,w:3.2,op:sd<0?.85:.4});
+  }
+  // arms in pockets (after jacket)
+  if(s.pose==='pockets'){
+    for(const sd of [-1,1]){
+      upper+=inked(D(['M',cx+sd*bw*.8,sh+2],['Q',cx+sd*(bw+aw*.95),sh,cx+sd*(bw+aw*.9),sh+aw*1.2],['Q',cx+sd*(bw+aw*1.15),wy-8,cx+sd*bw*.9,hemY-torso*.2],['L',cx+sd*bw*.58,hemY-torso*.36],['Q',cx+sd*(bw+aw*.1),wy-22,cx+sd*bw*.88,sh+aw*1.4],'Z'),C.jacket);
+      upper+=path(D(['M',cx+sd*bw*.62,hemY-torso*.33],['L',cx+sd*bw*.88,hemY-torso*.17]),null,{stroke:C.jacketSeam,w:2});
+      if(s.shade!=='none') upper+=path(D(['M',cx+sd*(bw+aw*.5),sh+aw*1.5],['Q',cx+sd*(bw+aw*.62),wy-14,cx+sd*bw*.95,hemY-torso*.34]),null,{stroke:C.jacketHi,w:2.6,op:sd<0?.85:.35});
+    }
+  }
+
+  // hijab back + drape
+  const hj=D(['M',cx,y0],['C',cx+hw,y0,cx+hw*1.12,cy-ry*.45,cx+hw,cy+ry*.35],['C',cx+hw*.92,cy+ry*.8,cx+dwd,sh-ry*.14,cx+dwd,sh+ry*.1],['C',cx+dwd*.8,sh+ry*.28,cx+dwd*.35,sh+ry*.34,cx,sh+ry*.36],
+    ['C',cx-dwd*.35,sh+ry*.34,cx-dwd*.8,sh+ry*.28,cx-dwd,sh+ry*.1],['C',cx-dwd,sh-ry*.14,cx-hw*.92,cy+ry*.8,cx-hw,cy+ry*.35],['C',cx-hw*1.12,cy-ry*.45,cx-hw,y0,cx,y0],'Z');
+  head+=inked(hj,C.hijab);
+  head+=path(D(['M',cx-hw*.72,cy-ry*.72],['Q',cx-hw*.48,y0+ry*.2,cx-hw*.05,y0+ry*.13]),null,{stroke:C.hijabHi,w:Math.max(3,4.5*u),op:.85});
+  head+=path(D(['M',cx-rx*.9,cy+ry*.78],['Q',cx+rx*.1,cy+ry*1.2,cx+dwd*.92,sh+ry*.06]),null,{stroke:C.hijabHi,w:Math.max(1.8,2.4*u)});
+  head+=path(D(['M',cx-dwd*.65,sh+ry*.2],['Q',cx-dwd*.2,sh+ry*.32,cx+dwd*.25,sh+ry*.28]),null,{stroke:C.hijabHi,w:Math.max(1.4,1.8*u),op:.7});
+  // face
+  head+=inked(fp,C.skin);
+  let fs=ell(cx,cy-ry*.42,rx*.88,ry*.16,C.skinSh,{op:.65});
+  if(s.shade==='cel') fs+=ell(cx+rx*1.02,cy+ry*.25,rx*.28,ry*.8,C.skinSh,{op:.55});
+  if(s.shade==='soft') fs+=ell(cx,cy+ry*1.02,rx*.55,ry*.12,C.skinSh,{op:.55});
+  head+=shade(fs,id+'f');
+  // forehead band of the hijab
+  const bl=cx-rx-3*u,br=cx+rx+3*u,be=cy-ry*.02;
+  head+=path(D(['M',bl,be],['C',cx-rx*.98,cy-ry*1.32,cx+rx*.98,cy-ry*1.32,br,be],['C',cx+rx*.72,cy-ry*.66,cx-rx*.72,cy-ry*.66,bl,be],'Z'),C.hijab);
+  head+=path(D(['M',bl,be],['C',cx-rx*.72,cy-ry*.66,cx+rx*.72,cy-ry*.66,br,be]),null,{stroke:ink||C.hijabSh,w:ink?lw:2});
+  head+=path(D(['M',cx+rx*.55,cy-ry*.62],['Q',cx+rx*.8,cy-ry*.38,cx+rx*.92,cy-ry*.08]),null,{stroke:C.hijabHi,w:Math.max(1.4,1.8*u),op:.8});
+  head+=features(s,g,expr,id,anim);
+
+  let body=s.bust&&mode==='full'?
+    `<g class="${anim?'breathe':''}" style="transform-origin:150px ${r1(wy)}px">${upper}<g class="${anim?'bob':''}" style="transform-origin:150px ${r1(sh)}px">${head}</g></g>`:
+    legs+`<g class="${anim?'breathe':''}" style="transform-origin:150px ${r1(wy)}px">${upper}<g class="${anim?'bob':''}" style="transform-origin:150px ${r1(sh)}px">${head}</g></g>`;
+  if(s.bust&&mode==='full') body=legs+body;
+  if(s.sticker) body=`<g class="stk" aria-hidden="true">${body}</g>`+body;
+  if(s.bust&&mode==='full'){
+    body+=`<rect x="30" y="300" width="240" height="40" fill="#2a2731"/><rect x="30" y="300" width="240" height="2" fill="#3d3946"/>`+
+      `<rect x="44" y="310" width="14" height="14" rx="3" fill="#8f76ea"/><rect x="66" y="310" width="14" height="14" rx="3" fill="#5c5868"/><rect x="88" y="310" width="14" height="14" rx="3" fill="#5c5868"/>`+
+      `<rect x="214" y="314" width="42" height="6" rx="3" fill="#5c5868"/>`;
+  }
+  let vb;
+  if(mode==='head'){const x=cx-hw*1.3,y=y0-8,w=hw*2.6,h=sh+ry*.75-y;vb=[x,y,w,h];}
+  else vb=s.bust?[30,0,240,330]:[35,0,230,440];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(r1).join(' ')}" role="img" aria-label="${s.name}, ${expr}"><defs>${defs}</defs>${body}</svg>`;
+}
+
+const grid=document.getElementById('grid');
+for(const key of Object.keys(STYLES)){
+  const s=STYLES[key];
+  const card=document.createElement('article');
+  card.className='card';card.id='dir-'+key;
+  card.innerHTML=`<div class="stage"><span class="tag">${key}</span><span class="now">Idle</span><div class="fig"></div></div>
+   <div class="info"><h2>${s.name}</h2><p class="one">${s.line}</p>
+   <dl class="specs">${s.specs.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+   <div class="exprs" role="group" aria-label="Expressions for ${s.name}">${EXPRS.map(([e,l],i)=>`<button class="ex" type="button" id="ex-${key}-${e}" data-e="${e}" aria-pressed="${i===0}">${render(key,e,'head')}<span>${l}</span></button>`).join('')}</div></div>`;
+  grid.appendChild(card);
+  const fig=card.querySelector('.fig'),now=card.querySelector('.now');
+  const show=e=>{fig.innerHTML=render(key,e,'full',true);now.textContent=EXPRS.find(x=>x[0]===e)[1];
+    card.querySelectorAll('.ex').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.e===e)));};
+  show('idle');
+  card.querySelectorAll('.ex').forEach(b=>b.addEventListener('click',()=>show(b.dataset.e)));
+}
+const mb=document.getElementById('motion');
+mb.addEventListener('click',()=>{const on=document.body.classList.toggle('still');mb.setAttribute('aria-pressed',String(on));mb.textContent=on?'Play motion':'Pause motion';});
+</script>

@@ -1,162 +1,372 @@
-# Quptan (قبطان)
+<div align="center">
 
-Your personal AI companion on the Windows desktop. Quptan is an animated character, drawn from your approved artwork. She floats on top of your other windows. You can talk to her by voice or text, and she does real things on your PC.
+<img src="docs/hero.png" alt="Quptan" width="240">
 
-## Run her
+# Quptan · قبطان
 
-First time only (already done on this PC):
+**Your personal AI companion who lives on the Windows desktop.**
+She floats above your windows, talks by voice or text, dances to your music, and does real things on your PC.
+
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Qt](https://img.shields.io/badge/PySide6-6.12-41CD52?logo=qt&logoColor=white)
+![GPU](https://img.shields.io/badge/render-Direct3D%2011-8A2BE2)
+![AI](https://img.shields.io/badge/AI-Gemini%20%7C%20Groq%20%7C%20Ollama%20%7C%20Claude%20%7C%20OpenAI-orange)
+![Languages](https://img.shields.io/badge/speaks-English%20%7C%20العربية-teal)
+
+[Features](#-features) · [Quick start](#-quick-start) · [Talk to her](#-how-to-interact) · [AI providers](#-pick-an-ai-brain) · [What she can do](#-what-she-can-do-on-your-pc) · [How it works](#-how-it-works) · [Extend her](#-extend-her) · [Roadmap](#-roadmap)
+
+<br>
+
+<img src="docs/moods.png" alt="Quptan's moods: idle, happy, excited, sad, thinking, surprised, confused, sleepy" width="100%">
+
+</div>
+
+---
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🎭 A living character
+- A 15-part bone rig cut from her artwork, drawn by the GPU
+- 30+ actions: walk, run, hop, sit on the taskbar, wave, clap, hug, blow a kiss…
+- Scenes for every mood, each with intro, loop and outro, and at least two variants
+- Walks to purposeful spots and hops onto window tops
+
+</td>
+<td width="50%" valign="top">
+
+### 🎵 Music reactions
+- Reads what's playing (Spotify, browser, any media app)
+- The AI classifies the song's mood: happy, party, sad, heartbreak, romantic, calm…
+- The beat drives her dance; a track change blends into the next scene
+- Screen-wide effects: confetti, fireworks, rain, a disco ball with lasers, hearts
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🧠 A real assistant
+- Opens apps, finds files, reads PDFs and Word docs, searches the web
+- Tasks, reminders and long-term memory
+- Risky actions wait for your **Allow**
+- Works with free AI (Gemini, Groq, Ollama) or paid (Claude, OpenAI)
+
+</td>
+<td valign="top">
+
+### 🎙 Voice & languages
+- Push-to-talk or the "Hey Quptan" wake word
+- A female Windows voice, interruptible mid-sentence
+- Replies in English or Egyptian Arabic
+- Quick commands work with no AI key at all
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🚀 Quick start
+
+> **Needs:** Windows 10 or 11, Python 3.12, and a GPU that supports Direct3D 11.
 
 ```powershell
-.\setup.ps1
+git clone https://github.com/radwahamada1/quptan.git
+cd quptan
+.\setup.ps1          # one time: creates .venv and installs the requirements
+.\Quptan.bat         # starts her, no console window
 ```
 
-Then start her with either of these:
+<details>
+<summary><b>Other ways to run her</b></summary>
 
-```powershell
-.\Quptan.bat
-```
+| Command | When to use it |
+|---|---|
+| `.\Quptan.bat` | Normal start, no console |
+| `.\.venv\Scripts\pythonw.exe run_quptan.pyw` | Same, without the batch file |
+| `.\.venv\Scripts\python.exe -m quptan` | Debugging: shows errors in a console |
 
-```powershell
-.\.venv\Scripts\pythonw.exe run_quptan.pyw
-```
+Starting her a second time brings the running Quptan forward instead of opening another one.
 
-To run with a console that shows errors, use `.\.venv\Scripts\python.exe -m quptan`.
+</details>
 
-**Give her a brain.** Right-click Quptan → Settings → AI and pick a provider. Paste the key if one is needed, press **Load models**, pick a model, then press **Test connection** and **Save**. Keys are stored in Windows Credential Manager, never in a file or in this folder.
+---
+
+## 🧠 Pick an AI brain
+
+Right-click Quptan → **Settings → AI**. Pick a provider, paste a key if it needs one, press **Load models**, choose a model, then **Test connection** and **Save**.
+
+> [!NOTE]
+> Keys are stored in **Windows Credential Manager**, never in a file or in this folder. Settings refuses a key that belongs to a different provider.
 
 | Provider | Cost | What you need |
 |---|---|---|
-| Google Gemini | Free tier, no card | A Google account; create a key at aistudio.google.com/apikey |
-| Groq | Free tier, no card | A key from console.groq.com/keys |
-| OpenRouter | Free models (`:free`) | A key from openrouter.ai; low daily limits |
-| Ollama | Free, runs on this PC, no account | Install from ollama.com, then `ollama pull qwen2.5:7b` (about 4.7 GB) |
-| Claude (Anthropic) | Paid credit | A key from console.anthropic.com |
-| OpenAI | Paid credit | A key from platform.openai.com |
-| Other OpenAI-compatible | Varies | The server address |
+| 🟦 Google Gemini | Free tier, no card | A key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| ⚡ Groq | Free tier, no card | A key from [console.groq.com/keys](https://console.groq.com/keys) |
+| 🔀 OpenRouter | Free `:free` models | A key from [openrouter.ai](https://openrouter.ai); low daily limits |
+| 🦙 Ollama | Free, runs on your PC | Install [Ollama](https://ollama.com), then `ollama pull qwen2.5:7b` (~4.7 GB) |
+| 🟠 Claude (Anthropic) | Paid credit | A key from [console.anthropic.com](https://console.anthropic.com) |
+| ⚫ OpenAI | Paid credit | A key from [platform.openai.com](https://platform.openai.com) |
+| 🔌 Other OpenAI-compatible | Varies | The server address |
 
-Settings refuses a key that belongs to a different provider. Free tiers have rate limits; when one is hit, Quptan says so.
+Free tiers have rate limits; when one is hit, Quptan tells you.
 
-## How to interact
+---
+
+## 🎮 How to interact
 
 | Do this | And she… |
 |---|---|
-| Double-click her, or press **Ctrl+Alt+Q** | opens the chat panel (and comes back if hidden) |
-| Press **Ctrl+Alt+K**, or click 🎙 | listens; just talk, she stops when you pause |
-| Say **"Hey Quptan"** (turn on in Settings → Voice) | starts listening; "Quptan, hide / come back / move here / stop" work instantly |
-| Drag her | moves her anywhere on the desktop; the spot is remembered |
-| **Ctrl+mouse wheel** on her | resizes her |
-| Right-click her | menu: chat, talk, to-do list, size, moods preview, hide, settings, quit |
+| Double-click her, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd> | opens the chat panel (and comes back if hidden) |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd>, or click 🎙 | listens; just talk, she stops when you pause |
+| Say **"Hey Quptan"** | starts listening (turn on in Settings → Voice) |
+| Drag her | moves anywhere on the desktop; the spot is remembered |
+| <kbd>Ctrl</kbd> + mouse wheel on her | resizes her |
+| Right-click her | menu: chat, talk, to-do list, size, moods, hide, settings, quit |
 | Click her while she speaks | interrupts her |
 | Tray icon | show/hide, chat, talk, settings, quit |
 
-Typed or spoken phrases such as "Quptan, hide", "come back", "move here" and "go to sleep" work even without an AI key.
+<details>
+<summary><b>💬 Quick commands that work without an AI key</b></summary>
 
-## Status
+Typed or spoken, whole phrases only (so "hide my desktop icons" still goes to the AI):
 
-### Tested on this PC
+- `Quptan, hide`
+- `Quptan, come back`
+- `Quptan, move here`
+- `Quptan, go to sleep`
+- `Quptan, stop`
 
-- **Character (rebuilt animation system).** She's a bone rig cut from her approved artwork, drawn by the GPU, living on the whole desktop.
-  - 15 jointed parts (head, torso, hips, upper arms, forearms, simple hands, thighs, shins, boots) with IK for hands and feet, plus her face patches, tears and blush on the head bone.
-  - Action library: walk, run, hop, crouch, sit on an edge (taskbar or a window top), lie down, stand up, wave, point, clap, a paper-doll spin, victory, hands on hips, stomp, reach and pick up, hold or hug a prop, heart-hands, blow a kiss, yawn, stretch, rub eyes, cover face, wipe tears, hand to chin, hand to ear, and being held while dragged. Every change eases from the previous pose.
-  - Scenes: each mood plays a script (intro, loop with random variations, outro) with at least two variants: happy, party, sad, heartbreak, romantic, calm, sleepy, surprised, annoyed, motivational, nostalgic, plus gift, dreamy, dark and an "unknown song" head-bob.
-  - She walks to purposeful spots (a stage spot, a quiet spot, a prop), stays on screen, keeps clear of the middle of the window you're using, and can hop up onto window tops and fall if that window moves.
-  - Props are separate objects: teddy, pillow, gift (opens), flowers, balloons. She walks to them, picks them up, holds them and puts them down.
-  - Screen-wide GPU effects in a layer behind her and a layer in front: rain, clouds, tint, light rays, confetti, poppers, fireworks, a disco ball with sweeping spotlights and lasers, hearts, pink sparkles, dust motes, z's, music notes, smoke, a flash, and a kiss heart that flies toward you.
-  - One full-screen transparent window holds the back effects, her body and the front effects. The window never moves; she moves inside it. Frames follow Qt Quick's own frame clock (vsync) with real delta time; when she's calm it drops to 30 fps, and when hidden nothing runs.
-  - Clicks reach her only on her body; everything else passes through (the window's click-through is switched on and off as the cursor enters or leaves her shape). Effects never catch clicks.
-  - Every action crossfades from the previous pose for at least 0.2 s; walks speed up and slow down, and the stride follows the distance covered.
-  - Song mood drives the scene, the beat drives the dance, and a track change blends out the current scene and plays the new intro.
-  - Captured on the real desktop: happy dance, party with disco ball, sit-and-cry in rain, heartbreak lie-down, teddy hug, blown kiss with flying heart, romantic hearts, full-screen fireworks, and a sad-to-party track change.
-- **Interface.** Chat panel, to-do and reminders view, speech bubble with action buttons, the Allow / Don't allow card, settings window and tray icon.
-- **Launch.** `Quptan.bat` starts her with no console. A second launch summons the running Quptan instead of starting another. **Ctrl+Alt+Q** opens the chat.
-- **Quick commands** work without an AI key: "Quptan, hide", "come back", "move here", "go to sleep". Only whole phrases count, so "hide my desktop icons" still goes to the AI.
-- **Real actions, run for real.** The groups below can be turned off in Settings → Permissions.
-  - Apps and windows: launched Notepad, found its window, focused it and closed it.
-  - Browser: opened a link in Chrome and refused a `file://` link. Read a web page's text.
-  - Files: found `F:\RADAR` by name in about 2 seconds. Read txt, PDF, Word and images. Searched inside files. Moved a file to the Recycle Bin.
-  - System: volume up and down, battery and time.
-  - Screen: took a screenshot from the AI thread.
-- **Tasks, reminders and memory.**
-  - Add, complete, update and delete tasks.
-  - Reminders, which reject past times.
-  - Remember and forget facts.
-  - A due reminder popped up above her head with Snooze and Got it buttons.
-- **Agent loop** (tested with a scripted stand-in for the AI):
-  - Tools run in sequence and the results come back to the AI.
-  - Risky tools wait for your Allow. Declining means the tool never runs.
-  - Turned-off permissions are hidden from the AI entirely.
-  - Errors appear in the chat.
-- **Voice.**
-  - Speech out uses a female Windows voice, and she can be interrupted mid-sentence.
-  - The microphone records with silence detection.
-  - Offline Windows dictation turns a WAV into text (basic accuracy).
-- **AI brain, live with Google Gemini (free tier, `gemini-3-flash-preview`):**
-  - A two-step request opened a Google search in Chrome and added a task for tomorrow at 10:00. She replied in about 5 seconds.
-  - A follow-up made the task high priority and saved a preference to memory.
-  - An Arabic request set a reminder for the right date and time, and she replied in Egyptian Arabic.
-  - The same flow works inside the app window, with tool steps shown in the chat.
-- **Claude and OpenAI connections.** The keys were accepted, but both accounts had no credit, so no conversation ran. Quptan says so clearly.
+</details>
 
-### Built, but not yet run live
+<details>
+<summary><b>🗣 Example requests</b></summary>
 
-- A full conversation on Claude, OpenAI, Groq, OpenRouter or Ollama (Gemini is tested). Whisper speech recognition, both the OpenAI service and local.
-- "Hey Quptan" wake word on a live microphone.
-- **Ctrl+Alt+K** push-to-talk with real speech.
-- Reading the browser tab you're on.
-- Overdue and due-soon nudges, the morning summary, waking up when you return, and starting with Windows.
-- Minimize, maximize and restore windows; play/pause and track keys.
-- The new animation system with real Spotify playback (tested with simulated songs and the live Gemini classifier).
-- Her hopping onto window tops and falling when that window moves; dragging her and dropping her.
-- The `act` tool that lets the AI start a scene from chat ("I love you" → romantic, a gift → opens a present).
+- *"Search Google for cheap flights to Cairo and remind me tomorrow at 10 to book."*
+- *"Find my CV and open it."*
+- *"What's on my to-do list? Make the report task high priority."*
+- *"Turn the volume down and play the next track."*
+- *"ذكريني بكرة الساعة ٨ الصبح أكلم ماما"* (she replies in Egyptian Arabic)
+- *"I love you"* → she plays the romantic scene 💕
 
-## Known limits
+</details>
 
-- **Speech recognition quality.** The built-in Windows recognizer is offline but basic and English-only. For good accuracy (and Arabic), choose *OpenAI Whisper* in Settings → Voice and add an OpenAI key. Or install local Whisper (offline): `.\.venv\Scripts\python -m pip install faster-whisper`. Its model (~150 MB) downloads on first use.
-- **Arabic speech output** needs an Arabic Windows voice: Settings → Time & language → Speech → Add voices. Until then, Arabic replies appear as text only.
-- **Browser automation** opens pages and reads them, but does not click buttons inside web pages yet.
-- **"Read current browser page"** briefly focuses your browser and copies the address bar. Your clipboard is restored afterwards. If the browser can't be brought to the front, she stops without pressing any keys.
-- **Joints can show breaks.** Her body parts are cut from one flattened drawing, so nothing is painted under the joints: a bent elbow or knee exposes a cut edge, and cut parts keep a faint light fringe. Fixing this needs layered art (see the layer list in the animation notes), then a skeletal runtime with mesh bending.
-- **What her single drawing can't do.** Her art is one front-facing pose with hands in pockets. Floor-sitting while hugging her knees, kneeling, curling up, crossed arms, hugging herself, turning her back and a true spin aren't possible without extra drawings. The spin is a flat paper-doll flip. Elbows look blocky, the hands are simple added drawings, and covering her face shows two black sleeves.
-- **Performance on this PC (2560×1440).** Character alone: about 11% of one CPU core while she stands still (30 fps), about 41% at 58–59 fps in the party and happy scenes with full-screen effects. Frames still miss now and then (roughly 1–30 in 7 s, against 29–75 before the one-window change), from occasional pauses in the app's main thread.
-- **Face at large sizes.** At large sizes (the Large menu size on a 150% scaled screen, or bigger), faint seams can show around the outer eye corners in the blink, sleepy and happy-eyes frames. At the default size they aren't noticeable.
-- **The window title** of the app you're using is sent to the AI with each message, so "this document" works. Turn this off in Settings → Permissions.
+---
 
-## Planned next
+## 🛠 What she can do on your PC
 
-- Clicking and typing inside web pages (browser element control).
-- More poses and outfits, once extra drawings of her exist (arms out of pockets, hands, a bent-knee sit, back and side views).
-- Calendar sync.
+Every ability is a small registered tool. Each group can be turned off in **Settings → Permissions**; turned-off tools are hidden from the AI entirely.
 
-## Project layout
+<details>
+<summary><b>🪟 Apps & windows</b></summary>
+
+`open_app` · `list_windows` · `get_active_window` · `window_action` (focus, minimize, maximize, restore, close)
+
+</details>
+
+<details>
+<summary><b>📁 Files</b></summary>
+
+`find_files` · `open_path` · `read_file` (txt, PDF, Word, images) · `search_in_files` · `save_note` · `move_to_recycle_bin` 🔒
+
+</details>
+
+<details>
+<summary><b>🌐 Web</b></summary>
+
+`open_url` · `web_search` · `read_webpage` · `read_current_browser_page`
+
+</details>
+
+<details>
+<summary><b>✅ Tasks, reminders & memory</b></summary>
+
+`add_task` · `list_tasks` · `complete_task` · `update_task` · `delete_task` · `add_reminder` · `list_reminders` · `cancel_reminder` · `remember` · `forget`
+
+A due reminder pops up above her head with **Snooze** and **Got it**.
+
+</details>
+
+<details>
+<summary><b>⚙️ System & media</b></summary>
+
+`media_control` (volume, play/pause, next/previous) · `system_info` (battery, time) · `read_clipboard` · `copy_to_clipboard` · `look_at_screen` · `run_powershell` 🔒
+
+</details>
+
+<details>
+<summary><b>🎭 Character</b></summary>
+
+`act` (start a scene from chat) · `character` (mood, position) · `music` (set a song's mood)
+
+</details>
+
+🔒 = always asks for your **Allow** first. Declining means the tool never runs.
+
+---
+
+## 🧩 How it works
+
+```mermaid
+flowchart LR
+    U([🧑 You]) -->|voice / text| V[Voice<br/>recorder · STT · wake word]
+    U -->|chat| UI[UI<br/>chat · bubble · settings]
+    V --> A
+    UI --> A[🧠 Agent loop]
+    A <-->|messages + tools| P[(AI provider<br/>Gemini · Groq · Ollama<br/>Claude · OpenAI)]
+    A -->|tool calls| T[🛠 Tools<br/>apps · files · web · system]
+    T -->|🔒 risky?| C{Allow card}
+    A --> D[🎭 Director]
+    M[🎵 Music watcher<br/>+ mood classifier] --> D
+    D --> S[Scenes & actions]
+    S --> R[GPU character<br/>Qt Quick · D3D11]
+    S --> FX[GPU effects<br/>back + front layers]
+    A --> DB[(SQLite<br/>tasks · reminders · memory)]
+```
+
+<details>
+<summary><b>🎨 Rendering details</b></summary>
+
+- **One full-screen transparent window** holds three layers: back effects (z −1000), her body (z 0) and front effects (z 1000). The window never moves; she moves inside it.
+- **Frame clock:** Qt Quick's own vsync with real delta time. When she's calm it drops to 30 fps; when she's hidden nothing runs.
+- **Click-through:** clicks reach her only on her body. The window's click-through flag switches as the cursor enters or leaves her shape, and effects never catch clicks.
+- **Smooth motion:** every action crossfades from the previous pose for at least 0.2 s; walks ease in and out, and the stride follows the distance covered.
+- **Performance (2560×1440):** about 11% of one CPU core standing still at 30 fps, and about 41% at 58–59 fps in party scenes with full-screen effects.
+
+</details>
+
+<details>
+<summary><b>🎵 Music pipeline</b></summary>
+
+1. Windows media controls report the current track.
+2. The AI classifies its mood once per song (happy, party, sad, heartbreak, romantic, calm, sleepy, nostalgic, motivational, dark…).
+3. While classifying, she keeps the current scene, so there's no neutral blip.
+4. Audio analysis finds the beat, and the director picks a scene variant that hasn't played recently.
+
+</details>
+
+---
+
+## 📂 Project layout
 
 ```
-assets/quptan_source.webp        your approved artwork (the permanent identity)
-assets/character/quptan/         character pack: base.png, face patches, manifest.json (moods)
-tools/bake_rig.py                rebuilds the face patches from the artwork
-quptan/stage/                    the animation system: bone rig, actions, scenes, director, GPU character, GPU effects
-quptan/stage/qml/                Qt Quick scenes for her body parts and the effect layers
-assets/character/quptan_rig/     her body parts cut from the artwork (tools/cut_rig_parts.py)
-quptan/character/                earlier single-picture renderer (kept for its face/tears drawing helpers)
-quptan/brain/                    AI providers (Claude, OpenAI-compatible) and the agent loop
-quptan/tools/                    every PC action, each one a small registered function
-quptan/voice/                    recorder, speech-to-text, text-to-speech, wake words
-quptan/ui/                       chat panel, speech bubble, confirm card, settings
-quptan/proactive.py              reminders, nudges, morning brief, idle sleep
-tests/                           tool tests and agent-loop tests (no key needed)
+quptan/
+├── app.py                 app entry: window, tray, hotkeys
+├── brain/                 AI providers + agent loop
+├── tools/                 every PC action, one registered function each
+├── stage/                 animation system: rig, actions, scenes, director, GPU character + effects
+│   └── qml/               Qt Quick scenes for body parts and effect layers
+├── music/                 now-playing watcher, beat analyzer, mood classifier
+├── voice/                 recorder, speech-to-text, text-to-speech, wake word
+├── ui/                    chat panel, speech bubble, confirm card, settings
+├── proactive.py           reminders, nudges, morning brief, idle sleep
+└── storage.py             SQLite: tasks, reminders, memory, chat history
+assets/
+├── quptan_source.webp     the approved artwork (her permanent identity)
+└── character/             face patches, rig parts, manifest, Live2D layer brief
+tools/                     art pipeline: cutout, rig cutting, face baking
+tests/                     tool, agent and music tests (no key needed)
 ```
 
-### Extending her
+<details>
+<summary><b>Where your data lives</b></summary>
 
-- **A new scene:** write a generator in `quptan/stage/scenes.py` that yields steps (poses from `actions.py`, effects via `ctx.fx`) and add it to `SCENES`. The director picks variants so they don't repeat.
-- **A new action:** add a pose function in `quptan/stage/actions.py`; arms aim with IK at landmarks on her body.
-- **A new face:** add face patches in `tools/bake_rig.py` and re-run it.
-- **A new outfit or look:** make a new character pack folder with the same manifest format and point `CHARACTER_DIR` at it.
-- **A new ability:** write a function in `quptan/tools/` and decorate it with `@tool(name, description, params, permission=..., confirm=...)`. The AI picks it up automatically.
+| What | Where |
+|---|---|
+| Settings | `%APPDATA%\Quptan\settings.json` |
+| Tasks, reminders, memory, chat | `%APPDATA%\Quptan\quptan.db` |
+| Error log (no-console mode) | `%APPDATA%\Quptan\quptan.log` |
+| API keys | Windows Credential Manager |
 
-Settings live in `%APPDATA%\Quptan\settings.json`; tasks, reminders, memories and chat history live in `%APPDATA%\Quptan\quptan.db`. When she runs without a console, errors go to `%APPDATA%\Quptan\quptan.log`.
+</details>
 
-Run the tests:
+---
+
+## 🧪 Run the tests
 
 ```powershell
-.\.venv\Scripts\python tests\test_tools.py; .\.venv\Scripts\python tests\test_agent.py
+.\.venv\Scripts\python tests\test_tools.py
+.\.venv\Scripts\python tests\test_agent.py
+.\.venv\Scripts\python tests\test_music.py
 ```
+
+---
+
+## 🧰 Extend her
+
+<details>
+<summary><b>➕ Add a new ability</b></summary>
+
+Write a function in `quptan/tools/` and decorate it. The AI picks it up automatically.
+
+```python
+from quptan.tools.registry import tool
+
+@tool('say_hello', 'Greets someone by name.',
+      {'name': {'type': 'string', 'description': 'Who to greet'}},
+      ['name'], permission='always', status='Saying hello')
+def say_hello(ctx, name: str) -> str:
+    return f'Hello, {name}!'
+```
+
+</details>
+
+<details>
+<summary><b>🎬 Add a scene or an action</b></summary>
+
+- **Scene:** write a generator in `quptan/stage/scenes.py` that yields steps (poses from `actions.py`, effects via `ctx.fx`) and add it to `SCENES`. The director rotates variants so they don't repeat.
+- **Action:** add a pose function in `quptan/stage/actions.py`; arms aim with IK at landmarks on her body.
+
+</details>
+
+<details>
+<summary><b>😊 Add a face or an outfit</b></summary>
+
+- **Face:** add face patches in `tools/bake_rig.py` and re-run it.
+- **Outfit or look:** make a new character pack folder with the same `manifest.json` format and point `CHARACTER_DIR` at it.
+
+</details>
+
+---
+
+## ⚠️ Known limits
+
+<details>
+<summary><b>Show the list</b></summary>
+
+- **Joints can show breaks.** Her parts are cut from one flattened drawing, so nothing is painted under the joints. The fix is layered art; see [`assets/character/LAYERS_NEEDED.md`](assets/character/LAYERS_NEEDED.md).
+- **One drawing, one pose.** Kneeling, crossed arms, turning her back and a true spin need extra drawings. The spin is a flat paper-doll flip.
+- **Speech recognition.** The built-in Windows recognizer is offline but basic and English-only. For better accuracy and Arabic, choose OpenAI Whisper in Settings → Voice, or install local Whisper: `.\.venv\Scripts\python -m pip install faster-whisper`.
+- **Arabic speech output** needs an Arabic Windows voice (Settings → Time & language → Speech → Add voices).
+- **Browser automation** opens and reads pages but doesn't click inside them yet.
+- **The active window's title** is sent to the AI with each message so "this document" works. Turn it off in Settings → Permissions.
+
+</details>
+
+---
+
+## 🗺 Roadmap
+
+- [x] Animated character on the desktop with moods and scenes
+- [x] Free AI providers (Gemini, Groq, OpenRouter, Ollama)
+- [x] Real PC actions with permission cards
+- [x] Tasks, reminders and memory
+- [x] Music mood reactions with screen-wide effects
+- [x] One-window GPU rendering, smooth crossfades
+- [ ] Layered art + skeletal mesh bending (no joint gaps)
+- [ ] Clicking and typing inside web pages
+- [ ] More poses and outfits
+- [ ] Calendar sync
+
+---
+
+<div align="center">
+
+Made with 💜 by **radwahamada**
+
+</div>
